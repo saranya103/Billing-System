@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Billing System</title>
+    <style>
+        /* Reset & body */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 60px; /* below header */
+            left: 0;
+            width: 100%;
+            background-color: #34495e;
+            padding: 10px 20px;
+            z-index: 999;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        nav a.active {
+            text-decoration: underline;
+        }
+
+        nav a:hover {
+            color: #f1c40f;
+        }
+
+
+        .container {
+            margin-top: 110px;
+            padding: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #2c3e50;
+            color: white;
+        }
+
+
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #ecf0f1;
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Billing System</h1>
+</header>
+
+<nav>
+    <a href="{{ url_for('billing') }}" class="{% if request.path=='/billing' %}active{% endif %}">Billing</a>
+    <a href="{{ url_for('product_list') }}" class="{% if request.path=='/products' %}active{% endif %}">Products</a>
+    <a href="{{ url_for('view_purchases') }}" class="{% if request.path=='/purchases' %}active{% endif %}">Purchases</a>
+</nav>
+
+<div class="container">
+    {% block content %}
+    <h2>Welcome to the Billing System</h2>
+    <p>Select an option from the dashboard below to get started:</p>
+
+    <div class="dashboard">
+        <div class="card">
+            <h3>Billing</h3>
+            <p>Create a new invoice for a customer.</p>
+            <a href="{{ url_for('billing') }}">Go to Billing ➜</a>
+        </div>
+
+        <div class="card">
+            <h3>Products</h3>
+            <p>View, add, edit, or delete products.</p>
+            <a href="{{ url_for('product_list') }}">Manage Products ➜</a>
+        </div>
+
+        <div class="card">
+            <h3>Purchases</h3>
+            <p>View past purchases and their details.</p>
+            <a href="{{ url_for('view_purchases') }}">View Purchases ➜</a>
+        </div>
+    </div>
+    {% endblock %}
+</div>
+
+<footer>
+    &copy; {{ current_year }} Billing System. All rights reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="invoice-wrapper">
+
+  <!-- Scrollable invoice content -->
+  <div id="invoice" class="invoice-content">
+
+    <h2>Invoice</h2>
+
+    <h3>Purchased Items</h3>
+    <table border="1" cellpadding="6" cellspacing="0" width="100%">
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Unit Price</th>
+        <th>GST %</th>
+        <th>GST Amount</th>
+        <th>Total</th>
+      </tr>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>₹{{ item.unit_price }}</td>
+        <td>{{ item.gst_percent }}%</td>
+        <td>₹{{ item.gst_amount }}</td>
+        <td>₹{{ item.total }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br>
+
+    <h3>Summary</h3>
+    <table cellpadding="6">
+      <tr>
+        <td>Net Total (Before GST)</td>
+        <td>₹{{ net_total }}</td>
+      </tr>
+      <tr>
+        <td>Total GST</td>
+        <td>₹{{ total_gst }}</td>
+      </tr>
+      <tr>
+        <td>Gross Total</td>
+        <td>₹{{ gross_total }}</td>
+      </tr>
+      <tr>
+        <td><b>Rounded Total</b></td>
+        <td><b>₹{{ rounded_total }}</b></td>
+      </tr>
+      <tr>
+        <td>Customer Paid</td>
+        <td>₹{{ paid_amount }}</td>
+      </tr>
+      <tr>
+        <td><b>Balance to Return</b></td>
+        <td><b>₹{{ balance }}</b></td>
+      </tr>
+    </table>
+
+    <br>
+
+    <h3>Return Denominations</h3>
+    <table border="1" cellpadding="6" cellspacing="0" width="50%">
+      <tr>
+        <th>Denomination (₹)</th>
+        <th>Count</th>
+        <th>Total</th>
+      </tr>
+      {% for d in DENOMS %}
+      <tr>
+        <td>₹{{ d }}</td>
+        <td>{{ change[d] if change[d] else 0 }}</td>
+        <td>₹{{ (change[d] if change[d] else 0) * d }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+  </div>
+
+  <!-- Fixed Print Button -->
+  <div class="invoice-bottom">
+    <button onclick="printInvoice()">🖨️ Print Invoice</button>
+  </div>
+
+</div>
+
+<script>
+function printInvoice() {
+    window.print();
+}
+</script>
+
+<style>
+.invoice-wrapper {
+    position: relative;
+    height: calc(100vh - 100px); /* adjust for header/footer */
+    display: flex;
+    flex-direction: column;
+}
+
+.invoice-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 5px;
+}
+
+/* Fixed bottom print button */
+.invoice-bottom {
+    position: sticky;
+    bottom: 0;
+    padding: 10px 0;
+    background: #ecf0f1;
+    text-align: center;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.invoice-bottom button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.invoice-bottom button:hover {
+    background-color: #1c5980;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #invoice, #invoice * {
+    visibility: visible;
+  }
+  #invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .invoice-bottom {
+    display: none;
+  }
+}
+</style>
+
+{% endblock %}

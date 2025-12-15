@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Previous Purchases</h2>
+
+<form method="get">
+    Filter by Email: <input type="text" name="email" value="{{ request.args.get('email','') }}">
+    <button type="submit">Search</button>
+</form>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Purchase ID</th>
+    <th>Customer Email</th>
+    <th>Total Amount</th>
+    <th>Paid Amount</th>
+    <th>Balance</th>
+    <th>Date</th>
+    <th>View</th>
+  </tr>
+
+  {% for p in purchases %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.customer_email }}</td>
+    <td>₹{{ p.total_amount }}</td>
+    <td>₹{{ p.paid_amount }}</td>
+    <td>₹{{ p.balance }}</td>
+    <td>{{ p.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+    <td><a href="{{ url_for('purchase_details', purchase_id=p.id) }}">View Items</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

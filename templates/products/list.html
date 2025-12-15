@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Products</h2>
+
+<a href="/products/new">➕ Add Product</a>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Product ID</th>
+    <th>Name</th>
+    <th>Stock</th>
+    <th>Price</th>
+    <th>Tax %</th>
+    <th>Actions</th>
+  </tr>
+
+  {% for p in products %}
+  <tr>
+    <td>{{ p.product_id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.stock }}</td>
+    <td>{{ p.price }}</td>
+    <td>{{ p.tax_percent }}</td>
+    <td>
+      <a href="/products/edit/{{ p.id }}">Edit</a> |
+      <a href="/products/delete/{{ p.id }}"
+         onclick="return confirm('Delete this product?')">
+         Delete
+      </a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

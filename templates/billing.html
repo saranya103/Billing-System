@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="billing-wrapper">
+
+  <!-- Scrollable content area -->
+  <div class="billing-content">
+    <h2>Billing</h2>
+
+    <form method="post" id="billing-form">
+
+      <!-- Customer Email -->
+      <label>Email:</label>
+      <input type="email" name="email" required><br><br>
+
+      <!-- Products Section -->
+      <h3>Products</h3>
+      <div id="products-container">
+        <div class="product-row">
+            Product:
+            <select name="product_id" required>
+                {% for product in products %}
+                <option value="{{ product.product_id }}">{{ product.product_id }} - {{ product.name }}</option>
+                {% endfor %}
+            </select>
+            Qty:
+            <input type="number" name="quantity" min="1" value="1" required>
+            <button type="button" class="remove-product-btn" onclick="removeProduct(this)">❌</button>
+        </div>
+      </div>
+      <br>
+      <button type="button" onclick="addProduct()">➕ Add New Product</button>
+
+      <hr>
+
+      <!-- Denominations Section -->
+      <h3>Available Denominations</h3>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+          <th>Denomination (₹)</th>
+          <th>Available Count</th>
+        </tr>
+        {% for d in [2000, 500, 200, 100, 50, 20, 10] %}
+        <tr>
+          <td>{{ d }}</td>
+          <td><input type="number" name="denomination_value_{{ d }}" min="0" value="0" required></td>
+        </tr>
+        {% endfor %}
+      </table>
+      <br>
+
+      <!-- Paid Amount -->
+      <label>Paid Amount:</label>
+      <input type="number" name="paid_amount" step="0.01" required><br><br>
+
+    </form>
+  </div>
+
+  <!-- Fixed Bottom Buttons -->
+  <div class="bottom-buttons">
+      <button type="submit" form="billing-form">🧾 Generate Bill</button>
+
+  </div>
+
+</div>
+
+<script>
+function addProduct() {
+    const container = document.getElementById("products-container");
+    const newRow = document.querySelector(".product-row").cloneNode(true);
+
+    // Reset quantity to 1 for new row
+    newRow.querySelector('input[name="quantity"]').value = 1;
+
+    container.appendChild(newRow);
+}
+
+function removeProduct(btn) {
+    const container = document.getElementById("products-container");
+    if (container.children.length > 1) {
+        btn.parentElement.remove();
+    } else {
+        alert("At least one product must be selected.");
+    }
+}
+
+function printInvoice() {
+    window.print();
+}
+</script>
+
+<style>
+/* Wrapper for content + scroll */
+.billing-wrapper {
+    position: relative;
+    height: calc(100vh - 100px); /* adjust for header + nav + footer */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollable form/content */
+.billing-content {
+    overflow-y: auto;
+    padding: 20px;
+    flex: 1;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 5px;
+}
+
+/* Fixed buttons at the bottom */
+.bottom-buttons {
+    position: sticky;
+    bottom: 0;
+    background: #ecf0f1;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.bottom-buttons button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.bottom-buttons button:hover {
+    background-color: #1c5980;
+}
+
+/* Product row spacing */
+.product-row {
+    margin-bottom: 10px;
+}
+</style>
+
+{% endblock %}
